@@ -346,6 +346,45 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
   background:#FFF8EC;border:1px solid #F0DFC2;border-radius:12px;padding:10px 12px;
   font-size:12px;color:#7A5A33;line-height:1.6;font-weight:600;
 }
+/* ---------- 권리분석 체크리스트 ---------- */
+.progress{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.progress .bar{flex:1;height:7px;border-radius:99px;background:#F1E7D9;overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#D8B98F,#A4734A);transition:width .28s ease}
+.progress .pct{font-size:11px;font-weight:900;color:var(--brown);min-width:34px;text-align:right}
+.chk-hint{font-size:11px;color:var(--muted);font-weight:600;line-height:1.5;margin-bottom:4px}
+.step{margin-top:13px}
+.step-head{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.step-no{
+  width:20px;height:20px;border-radius:7px;background:var(--brown-wash);color:var(--brown);
+  font-size:10.5px;font-weight:900;display:grid;place-items:center;flex:0 0 auto;
+}
+.step-title{font-size:12.5px;font-weight:900;letter-spacing:-.2px;color:var(--ink)}
+.chk{
+  position:relative;display:flex;gap:9px;align-items:flex-start;padding:9px 10px;
+  border-radius:12px;background:#FFFDFA;border:1px solid var(--line);margin-bottom:6px;
+  cursor:pointer;transition:background .15s ease,border-color .15s ease;
+}
+.chk:last-child{margin-bottom:0}
+.chk:focus-within{border-color:#DCC4A4;box-shadow:0 0 0 3px rgba(164,115,74,.10)}
+.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chk .box{
+  width:19px;height:19px;border-radius:6px;border:1.6px solid #DCC9AF;background:#fff;
+  flex:0 0 auto;display:grid;place-items:center;font-size:11px;color:#fff;line-height:1;margin-top:1px;
+  transition:background .15s ease,border-color .15s ease;
+}
+.chk.on{background:#F7FBF8;border-color:#D3EADD}
+.chk.on .box{background:#2E8F6F;border-color:#2E8F6F}
+.chk.on .box:after{content:"✓"}
+.chk .txt{font-size:11.8px;line-height:1.55;color:var(--ink-soft);font-weight:600;letter-spacing:-.1px}
+.chk .txt b{display:block;font-size:12.2px;font-weight:800;color:var(--ink);letter-spacing:-.2px;margin-bottom:1px}
+.chk.on .txt b{color:#217257}
+.chk-foot{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.chk-foot span{font-size:10.5px;color:var(--muted);font-weight:600}
+.chk-reset{
+  margin-left:auto;appearance:none;border:1px solid #E4D5C2;background:#fff;color:#8A7861;
+  font:inherit;font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:9px;cursor:pointer;
+}
+.chk-reset:active{background:#F7F1E9}
 /* ---------- today's blog topics ---------- */
 .picks{margin-top:2px}
 .pick{display:flex;gap:9px;padding:10px 0;border-top:1px dashed #F0E5D6}
@@ -401,7 +440,7 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
         <h1>상하대왕님, 5개 파트가 대기 중이에요</h1>
         <p>지도 위 배지를 누르면 그 자리의 현황이 열립니다.</p>
         <div class="meta">
-          <span class="chip brown">🕓 11월 28일 21:35 기준</span>
+          <span class="chip brown">🕓 11월 28일 21:50 기준</span>
           <span class="chip mint">● 실시간 가동</span>
         </div>
       </div>
@@ -462,29 +501,72 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
     <section class="panel" id="tab-auction">
       <div class="sec-head">
         <h2>부동산·경매 스터디</h2>
-        <span class="count">준비 중</span>
+        <span class="count">경매 초급반</span>
       </div>
 
       <div class="card">
         <div class="row">
           <div class="ico amber">🏠</div>
           <div class="row-body">
-            <div class="row-title">남편과 함께 공부 중인 경매 스터디</div>
-            <div class="row-sub">아직 정해둔 건 없이, 이 자리에 무엇을 채워갈지 같이 고민하는 중이에요.</div>
+            <div class="row-title">남편과 함께 듣는 경매 초급반</div>
+            <div class="row-sub">권리분석까지 배우는 중 · 남은 강의를 마치면 같이 실전 연습</div>
           </div>
-          <span class="status-chip gray">준비 중</span>
+          <span class="status-chip amber">수강 중</span>
         </div>
       </div>
 
       <div class="sec-head">
-        <h2>앞으로 붙일 수 있는 기능</h2>
-        <span class="count">예시 3</span>
+        <h2>권리분석 기본 체크리스트</h2>
+        <span class="count" id="chkCount">0/11 확인</span>
       </div>
       <div class="card">
-        <div class="li"><span class="bul">1</span><div><b>사건번호 물건 요약</b> — 법원 사건번호를 주시면 감정가·매각기일·면적 같은 물건 개요를 한 장으로 정리해 드려요.</div></div>
-        <div class="li"><span class="bul">2</span><div><b>권리분석/용어 노트</b> — 말소기준권리·임차인 인수처럼 헷갈리는 용어를 스터디 노트로 묶어둘 수 있어요.</div></div>
-        <div class="li"><span class="bul">3</span><div><b>관심 물건 매각기일 알림</b> — 관심 물건의 매각기일이 다가오면 미리 알려드려요.</div></div>
-        <div class="note" style="margin-top:10px">세 가지는 예시일 뿐이에요. 남편분과 공부하면서 필요한 게 생기면 한 줄로 말씀해 주세요 — 여기에 하나씩 붙여갈게요.</div>
+        <div class="progress">
+          <div class="bar"><i id="chkBar"></i></div>
+          <span class="pct" id="chkPct">0%</span>
+        </div>
+        <div class="chk-hint">물건을 볼 때마다 위에서부터 하나씩 확인해 보세요.</div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-no">1</span><span class="step-title">말소기준권리 찾기</span></div>
+          <label class="chk"><input type="checkbox" data-chk="s1-date"><span class="box"></span><span class="txt"><b>가장 빠른 날짜의 권리 찾기</b>(근)저당권 · (가)압류 · 담보가등기 · 경매개시결정기입등기 중 등기일이 가장 앞선 것</span></label>
+          <label class="chk"><input type="checkbox" data-chk="s1-prior"><span class="box"></span><span class="txt"><b>선순위 권리 확인</b>말소기준권리보다 앞선 권리가 있으면 원칙적으로 인수 — 인수 금액까지 계산해 두기</span></label>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-no">2</span><span class="step-title">임차인(세입자) 권리 확인</span></div>
+          <label class="chk"><input type="checkbox" data-chk="s2-joenip"><span class="box"></span><span class="txt"><b>전입신고일 vs 말소기준권리일</b>전입이 빠르면 선순위 임차인(대항력 확인) · 늦으면 말소기준권리 다음 날 0시부터 효력</span></label>
+          <label class="chk"><input type="checkbox" data-chk="s2-hwak"><span class="box"></span><span class="txt"><b>확정일자 · 배당요구</b>확정일자가 있는지, 배당요구종기일 안에 배당요구를 했는지</span></label>
+          <label class="chk"><input type="checkbox" data-chk="s2-deposit"><span class="box"></span><span class="txt"><b>보증금 전액 배당 가능 여부</b>배당에서 빠지는 보증금은 낙찰자가 인수할 수 있음</span></label>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-no">3</span><span class="step-title">등기부등본 특수권리 체크</span></div>
+          <label class="chk"><input type="checkbox" data-chk="s3-special"><span class="box"></span><span class="txt"><b>선순위 가처분 · 가등기 · 전세권</b>배당요구를 하지 않은 선순위 전세권도 함께 확인</span></label>
+          <label class="chk"><input type="checkbox" data-chk="s3-yuchi"><span class="box"></span><span class="txt"><b>유치권 신고 여부</b>신고가 있으면 점유자·공사비까지 확인</span></label>
+          <label class="chk"><input type="checkbox" data-chk="s3-etc"><span class="box"></span><span class="txt"><b>법정지상권 · 지분경매 · 토지별도등기</b>해당되면 매각 범위가 달라질 수 있음</span></label>
+        </div>
+
+        <div class="step">
+          <div class="step-head"><span class="step-no">4</span><span class="step-title">매각물건명세서 &amp; 현장 체크</span></div>
+          <label class="chk"><input type="checkbox" data-chk="s4-myungse"><span class="box"></span><span class="txt"><b>명세서 최종 확인</b>"조사된 임차내역"과 "비고란(인수되는 권리)"을 마지막에 한 번 더</span></label>
+          <label class="chk"><input type="checkbox" data-chk="s4-fee"><span class="box"></span><span class="txt"><b>관리비 미납 · 점유자 현황</b>미납 관리비와 실제 점유자가 누구인지</span></label>
+          <label class="chk"><input type="checkbox" data-chk="s4-margin"><span class="box"></span><span class="txt"><b>시세 대비 안전마진</b>인수 금액을 더해도 남는 여유가 있는지</span></label>
+        </div>
+
+        <div class="chk-foot">
+          <span>체크는 이 기기 브라우저에만 저장돼요.</span>
+          <button class="chk-reset" type="button" id="chkReset">전부 지우기</button>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2>이 자리에 이어 붙일 것</h2>
+        <span class="count">다음 단계 2</span>
+      </div>
+      <div class="card">
+        <div class="li"><span class="bul">1</span><div><b>사건번호 물건 요약</b> — 사건번호를 주시면 감정가·매각기일·면적·임차내역을 한 장으로 정리해 드려요.</div></div>
+        <div class="li"><span class="bul">2</span><div><b>관심 물건 매각기일 알림</b> — 관심 물건의 매각기일이 다가오면 미리 알려드려요.</div></div>
+        <div class="note" style="margin-top:10px">실전 연습하면서 필요한 게 생기면 한 줄로 말씀해 주세요 — 이 자리에 붙여갈게요.</div>
       </div>
     </section>
 
@@ -688,7 +770,7 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
       <div class="memo-list" id="memoList"></div>
     </section>
 
-    <p class="foot">바미는 3일마다 기자단을 신청하고 당첨을 확인하며, 매일 10:00에 메일을 봐요.<br>기준 2026-11-28 21:38 KST · 상하대왕 비서실</p>
+    <p class="foot">바미는 3일마다 기자단을 신청하고 당첨을 확인하며, 매일 10:00에 메일을 봐요.<br>기준 2026-11-28 21:50 KST · 상하대왕 비서실</p>
   </main>
 </div>
 
@@ -769,19 +851,20 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
         + '</div></div>'
     },
     auction: {
-      em:'🏠', title:'부동산·경매 스터디', sub:'남편과 함께 공부 중인 경매 스터디',
+      em:'🏠', title:'부동산·경매 스터디', sub:'남편과 함께 듣는 경매 초급반 · 권리분석',
       html:
         '<div class="blk"><h4>지금 상태</h4>'
-        + '<div class="kv"><span class="k">상태</span><span class="v">준비 중 · 채워갈 항목 고민 중</span></div>'
+        + '<div class="kv"><span class="k">수업</span><span class="v">경매 초급반 · 권리분석</span></div>'
         + '<div class="kv"><span class="k">함께 하는 사람</span><span class="v">남편</span></div>'
-        + '<div class="li" style="margin-top:6px"><span class="bul">·</span><div>남편분과 경매 공부를 같이 하면서, 필요한 걸 이 자리에 하나씩 붙여가는 중이에요.</div></div>'
+        + '<div class="kv"><span class="k">다음</span><span class="v">남은 강의 마치고 실전 연습</span></div>'
         + '</div>'
-        + '<div class="blk"><h4>앞으로 붙일 수 있는 기능 (예시)</h4>'
-        + '<div class="li"><span class="bul">1</span><div><b>사건번호 물건 요약</b> — 사건번호를 주시면 감정가·매각기일·면적 같은 물건 개요를 한 장으로 정리</div></div>'
-        + '<div class="li"><span class="bul">2</span><div><b>권리분석/용어 노트</b> — 말소기준권리·임차인 인수처럼 헷갈리는 용어를 스터디 노트로 정리</div></div>'
-        + '<div class="li"><span class="bul">3</span><div><b>관심 물건 매각기일 알림</b> — 관심 물건의 매각기일이 다가오면 미리 알려드리기</div></div>'
+        + '<div class="blk"><h4>권리분석 체크리스트 4단계</h4>'
+        + '<div class="li"><span class="bul">1</span><div><b>말소기준권리</b> — 가장 빠른 날짜의 권리, 선순위 인수 여부</div></div>'
+        + '<div class="li"><span class="bul">2</span><div><b>임차인</b> — 전입신고일·확정일자·배당요구, 미배당 보증금 인수</div></div>'
+        + '<div class="li"><span class="bul">3</span><div><b>특수권리</b> — 가처분·가등기·전세권·유치권·법정지상권·지분경매</div></div>'
+        + '<div class="li"><span class="bul">4</span><div><b>명세서·현장</b> — 조사된 임차내역·비고란·관리비·점유자·안전마진</div></div>'
         + '</div>'
-        + '<div class="blk"><h4>시작하려면</h4><div class="note">공부하다가 "이건 정리해두면 좋겠다" 싶은 게 생기면 한 줄로 말씀해 주세요. 제가 이 파트에 올려두고 계속 채워갈게요.</div></div>'
+        + '<div class="blk"><h4>어디서 보나요</h4><div class="note">하단 <b>경매 스터디</b> 탭에 체크리스트가 있어요. 항목을 누르면 체크되고, 체크 상태는 이 기기에 저장돼요.</div></div>'
     },
     content: {
       em:'📣', title:'콘텐츠 마케팅', sub:'책상 1 · 블로그 주제 10선 · 채널 2개',
@@ -965,6 +1048,58 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
   backdrop.addEventListener('click', closeSheet);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheet(); });
+
+  /* ---------- 권리분석 체크리스트 (localStorage) ---------- */
+  var CHK_KEY = 'sangha-auction-chk-v1';
+  var chkInputs = Array.prototype.slice.call(document.querySelectorAll('#tab-auction .chk input[data-chk]'));
+  var chkBar = document.getElementById('chkBar');
+  var chkPct = document.getElementById('chkPct');
+  var chkCount = document.getElementById('chkCount');
+  function chkLoad(){
+    try{
+      var raw = localStorage.getItem(CHK_KEY);
+      var o = raw ? JSON.parse(raw) : {};
+      return (o && typeof o === 'object') ? o : {};
+    }catch(e){ return {}; }
+  }
+  function chkSave(o){
+    try{ localStorage.setItem(CHK_KEY, JSON.stringify(o)); }catch(e){}
+  }
+  function chkRender(){
+    var done = 0;
+    chkInputs.forEach(function(i){
+      var el = i.parentNode;
+      if(el && el.classList) el.classList.toggle('on', i.checked);
+      if(i.checked) done++;
+    });
+    var total = chkInputs.length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    if(chkBar) chkBar.style.width = pct + '%';
+    if(chkPct) chkPct.textContent = pct + '%';
+    if(chkCount) chkCount.textContent = done + '/' + total + ' 확인';
+  }
+  var chkSaved = chkLoad();
+  chkInputs.forEach(function(i){
+    i.checked = !!chkSaved[i.dataset.chk];
+    i.addEventListener('change', function(){
+      var o = chkLoad();
+      if(i.checked){ o[i.dataset.chk] = true; } else { delete o[i.dataset.chk]; }
+      chkSave(o);
+      chkRender();
+      if(i.checked) showToast('확인했어요');
+    });
+  });
+  chkRender();
+  var chkReset = document.getElementById('chkReset');
+  if(chkReset){
+    chkReset.addEventListener('click', function(){
+      if(!window.confirm('체크한 내용을 모두 지울까요?')) return;
+      chkSave({});
+      chkInputs.forEach(function(i){ i.checked = false; });
+      chkRender();
+      showToast('체크를 모두 지웠어요');
+    });
+  }
 
   /* ---------- 메모 (localStorage) ---------- */
   var KEY = 'sangha-office-memo-v1';
