@@ -725,12 +725,12 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
           <span class="tail">가동 중</span>
         </div>
         <div class="pstat">
-          <span class="pdot off"></span>
+          <span class="pdot on"></span>
           <div>
             <div class="name">💼 회사 업무</div>
-            <div class="desc">아직 맡겨주신 업무가 없어요</div>
+            <div class="desc">오늘 할 일 5개 · 11/30 (월)</div>
           </div>
-          <span class="tail">비어 있음</span>
+          <span class="tail">진행 중</span>
         </div>
         <div class="pstat">
           <span class="pdot on"></span>
@@ -988,10 +988,20 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
         + '</div></div>'
     },
     work: {
-      em:'💼', title:'회사 업무', sub:'책상 4 · 아직 비어 있어요',
+      em:'💼', title:'회사 업무', sub:'책상 4 · 오늘 할 일 5개 · 11/30 (월)',
       html:
-        '<div class="blk"><h4>현재</h4>'
-        + '<div class="li"><span class="bul">·</span><div>아직 저에게 맡겨주신 회사 업무가 없어요.</div></div>'
+        '<div class="blk"><h4>오늘 할 일 · 11월 30일 (월)</h4>'
+        + '<div class="progress"><div class="bar"><i id="workBar"></i></div><span class="pct" id="workPct">0%</span></div>'
+        + '<div class="chk-hint">끝난 일은 눌러서 체크해 두세요. 체크는 이 기기 브라우저에만 저장돼요.</div>'
+        + '<label class="chk"><input type="checkbox" data-wchk="w1"><span class="box"></span><span class="txt"><b>해외용 VMD 제작 의뢰</b></span></label>'
+        + '<label class="chk"><input type="checkbox" data-wchk="w2"><span class="box"></span><span class="txt"><b>제안서 만들어서 보내기</b></span></label>'
+        + '<label class="chk"><input type="checkbox" data-wchk="w3"><span class="box"></span><span class="txt"><b>인플루언서용 자료 만들기</b></span></label>'
+        + '<label class="chk"><input type="checkbox" data-wchk="w4"><span class="box"></span><span class="txt"><b>인플루언서 데이터 협업</b>브랜드팀 컨펌</span></label>'
+        + '<label class="chk"><input type="checkbox" data-wchk="w5"><span class="box"></span><span class="txt"><b>세부 데이터 보고 중장기 자료 만들기</b></span></label>'
+        + '<div class="chk-foot"><span id="workDone">0/5 완료</span><button class="chk-reset" type="button" id="workReset">전부 지우기</button></div>'
+        + '</div>'
+        + '<div class="blk"><h4>현재</h4>'
+        + '<div class="li"><span class="bul">·</span><div>오늘 몫은 위 체크리스트에 올려뒀어요. 끝나면 체크만 눌러주세요.</div></div>'
         + '</div>'
         + '<div class="blk"><h4>이 자리에서 할 수 있는 일</h4>'
         + '<div class="li"><span class="bul">·</span><div>보고서·기획안 초안 작성, 회의록 정리</div></div>'
@@ -1036,10 +1046,65 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
     sheetSub.textContent = p.sub;
     sheetBody.innerHTML = p.html;
     sheetBody.scrollTop = 0;
+    workChkInit();
     backdrop.classList.add('show');
     sheet.classList.add('show');
     document.body.style.overflow = 'hidden';
   }
+
+  /* ---------- 회사 업무 오늘 할 일 체크리스트 (localStorage) ---------- */
+  var WORK_CHK_KEY = 'sangha-work-today-2026-11-30';
+  function workChkInputs(){
+    return Array.prototype.slice.call(sheetBody.querySelectorAll('.chk input[data-wchk]'));
+  }
+  function workChkLoad(){
+    try{
+      var raw = localStorage.getItem(WORK_CHK_KEY);
+      var o = raw ? JSON.parse(raw) : {};
+      return (o && typeof o === 'object') ? o : {};
+    }catch(e){ return {}; }
+  }
+  function workChkSave(o){
+    try{ localStorage.setItem(WORK_CHK_KEY, JSON.stringify(o)); }catch(e){}
+  }
+  function workChkRender(){
+    var inputs = workChkInputs();
+    if(!inputs.length) return;
+    var done = 0;
+    inputs.forEach(function(i){
+      var el = i.parentNode;
+      if(el && el.classList) el.classList.toggle('on', i.checked);
+      if(i.checked) done++;
+    });
+    var pct = Math.round(done / inputs.length * 100);
+    var bar = document.getElementById('workBar');
+    var pctEl = document.getElementById('workPct');
+    var cnt = document.getElementById('workDone');
+    if(bar) bar.style.width = pct + '%';
+    if(pctEl) pctEl.textContent = pct + '%';
+    if(cnt) cnt.textContent = done + '/' + inputs.length + ' 완료' + (done === inputs.length ? ' · 오늘 몫 끝!' : '');
+  }
+  function workChkInit(){
+    var saved = workChkLoad();
+    workChkInputs().forEach(function(i){ i.checked = !!saved[i.dataset.wchk]; });
+    workChkRender();
+  }
+  sheetBody.addEventListener('change', function(e){
+    var t = e.target;
+    if(!t || !t.dataset || !t.dataset.wchk) return;
+    var o = workChkLoad();
+    if(t.checked){ o[t.dataset.wchk] = true; } else { delete o[t.dataset.wchk]; }
+    workChkSave(o);
+    workChkRender();
+  });
+  sheetBody.addEventListener('click', function(e){
+    if(!e.target || e.target.id !== 'workReset') return;
+    if(!window.confirm('오늘 할 일 체크를 모두 지울까요?')) return;
+    workChkSave({});
+    workChkInputs().forEach(function(i){ i.checked = false; });
+    workChkRender();
+    showToast('체크를 모두 지웠어요');
+  });
   function closeSheet(){
     backdrop.classList.remove('show');
     sheet.classList.remove('show');
