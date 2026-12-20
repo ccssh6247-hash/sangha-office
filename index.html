@@ -434,6 +434,53 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
   padding:9px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- 주간 서울 추천 경매 리스트 ---------- */
+.wk-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.wk-note{font-size:11px;color:var(--ink-soft);line-height:1.55;font-weight:600}
+.wk-note b{color:var(--brown);font-weight:800}
+.wk-item{
+  background:linear-gradient(165deg,#FFFDFA 0%,#FDF7EE 100%);
+  border:1px solid var(--line);border-radius:16px;padding:13px 13px 12px;
+  box-shadow:var(--shadow);margin-bottom:10px;
+}
+.wk-top{display:flex;align-items:flex-start;gap:8px}
+.wk-rank{
+  flex:0 0 auto;width:22px;height:22px;border-radius:8px;background:var(--brown);
+  color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;margin-top:1px;
+}
+.wk-name{flex:1;min-width:0}
+.wk-name b{display:block;font-size:13px;font-weight:900;letter-spacing:-.3px;color:var(--ink);line-height:1.4}
+.wk-name span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.wk-item .status-chip{align-self:flex-start;margin-top:1px}
+.wk-price{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:9px;padding:9px 10px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.wk-price .k{display:block;font-size:9.5px;color:var(--muted);font-weight:800;letter-spacing:-.1px}
+.wk-amt{display:block;font-size:17px;font-weight:900;color:var(--brown);letter-spacing:-.6px;line-height:1.15;margin-top:1px}
+.wk-sub{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-top:2px}
+.wk-date{flex:0 0 auto;text-align:right;font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.2}
+.wk-date small{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.35}
+.wk-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.wk-cell{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-width:0}
+.wk-cell span{display:block;font-size:9.5px;color:var(--muted);font-weight:800}
+.wk-cell b{display:block;font-size:11.2px;color:var(--ink);font-weight:800;letter-spacing:-.2px;margin-top:1px;line-height:1.35;word-break:keep-all}
+.wk-cell i{display:block;font-style:normal;font-size:9.8px;color:var(--muted);font-weight:600;margin-top:1px;line-height:1.35}
+.wk-right{
+  margin-top:8px;padding:8px 9px;border-radius:10px;background:#FFF8EC;border:1px solid #F0DFC2;
+  font-size:11.2px;line-height:1.55;color:#6E5232;font-weight:600;letter-spacing:-.1px;
+}
+.wk-right b{color:var(--brown);font-weight:900;margin-right:3px}
+.wk-right.warn{background:var(--rose-bg);border-color:#F0D2CC;color:#8A3F35}
+.wk-right.warn b{color:#9B4438}
+.wk-links{display:flex;gap:6px;margin-top:8px}
+.wk-links a{
+  flex:1;text-align:center;text-decoration:none;font-size:10.8px;font-weight:800;color:var(--brown);
+  background:#fff;border:1px solid #E4D5C2;border-radius:10px;padding:7px 4px;letter-spacing:-.2px;
+}
+.wk-links a:active{background:#FBF4EA}
+.wk-excl h4{margin:0 0 6px;font-size:12px;font-weight:900;color:var(--brown);display:flex;align-items:center;gap:6px}
+.wk-excl h4:before{content:"";width:3px;height:11px;border-radius:2px;background:var(--brown-2)}
+.wk-excl .li{font-size:11.3px;line-height:1.55}
+.wk-excl .li b{color:var(--ink)}
+@media (max-width:359px){.wk-grid{grid-template-columns:1fr}.wk-amt{font-size:16px}}
 </style>
 </head>
 <body>
@@ -533,6 +580,219 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
         </div>
       </div>
 
+
+      <div class="sec-head">
+        <h2>📋 주간 서울 추천 경매 리스트 (12/20 기준)</h2>
+        <span class="count">10선</span>
+      </div>
+      <div class="card">
+        <div class="wk-chips">
+          <span class="chip brown">서울 아파트</span><span class="chip mint">500세대 이상</span><span class="chip amber">최저가 7.8억 이하</span><span class="chip rose">권리 클린</span>
+        </div>
+        <div class="wk-note"><b>2026.12.20 기준 · 10건</b> — 경매제로·체리경매·경매마당 3곳에서 진행 상태(기일·유찰·취하)를 교차 확인했어요. 1회 이상 유찰된 물건 위주이고, 기일변경(추후지정)·집행정지·취하·낙찰된 물건은 뺐습니다. 기일은 법원 공고 전 예정일 수 있으니 입찰 전 원문 확인은 필수예요.</div>
+      </div>
+
+      <div class="wk-item">
+        <div class="wk-top">
+          <span class="wk-rank">1</span>
+          <div class="wk-name"><b>삼환도봉아파트 1동 9층 906호</b><span>도봉구 도봉동 · 2025타경13714 · 서울북부지법</span></div>
+          <span class="status-chip rose">재건축 비고</span>
+        </div>
+        <div class="wk-price">
+          <div><span class="k">최저가</span><span class="wk-amt">4억 384만</span><span class="wk-sub">감정가 6억 3,100만의 64%</span></div>
+          <div class="wk-date">1.12(화)<small>D-23 · 3회차 · 유찰 2회</small></div>
+        </div>
+        <div class="wk-grid">
+          <div class="wk-cell"><span>전용면적</span><b>83.97㎡ (25.4평)</b><i>방3 · 욕실1</i></div>
+          <div class="wk-cell"><span>세대수</span><b>660세대</b><i>4개동 · 1987년</i></div>
+          <div class="wk-cell"><span>가까운 역</span><b>도봉역 도보 10분</b><i>0.6km · 1호선</i></div>
+          <div class="wk-cell"><span>최근 실거래</span><b>6억 4,000만</b><i>26.10.17 · 25.4평 12층</i></div>
+        </div>
+        <div class="wk-right warn"><b>권리·명도</b>임차인 없음 · 말소기준 2021.9.17 근저당 · 인수 권리 없음. 재건축 정비구역(조합설립인가 2026.2.12)이라 입찰 전 조합원 자격 제한 여부 확인 필요.</div>
+        <div class="wk-links"><a href="https://auctionzero.co.kr/경매/서울/도봉구/2025타경13714-도봉동-삼환도봉아파트" target="_blank" rel="noopener">경매제로 상세 ↗</a><a href="https://www.cherryauction.co.kr/items/B000213/20250130013714/1" target="_blank" rel="noopener">체리경매 상세 ↗</a></div>
+      </div>
+      <div class="wk-item">
+        <div class="wk-top">
+          <span class="wk-rank">2</span>
+          <div class="wk-name"><b>수유벽산아파트 9동 10층 1002호</b><span>강북구 수유동 · 2026타경117 · 서울북부지법</span></div>
+          <span class="status-chip">클린</span>
+        </div>
+        <div class="wk-price">
+          <div><span class="k">최저가</span><span class="wk-amt">4억 5,120만</span><span class="wk-sub">감정가 5억 6,400만의 80%</span></div>
+          <div class="wk-date">1.13(수)<small>D-24 · 2회차 · 유찰 1회</small></div>
+        </div>
+        <div class="wk-grid">
+          <div class="wk-cell"><span>전용면적</span><b>63.78㎡ (19.3평)</b><i>방3 · 욕실1</i></div>
+          <div class="wk-cell"><span>세대수</span><b>1,454세대</b><i>13개동 · 1993년</i></div>
+          <div class="wk-cell"><span>가까운 역</span><b>가오리역 도보 7분</b><i>0.5km · 우이신설 (수유역 21분)</i></div>
+          <div class="wk-cell"><span>최근 실거래</span><b>5억 4,500만</b><i>26.12.01 · 19.3평 1층</i></div>
+        </div>
+        <div class="wk-right "><b>권리·명도</b>임차인 없음 · 말소기준 2020.11.13 근저당 · 인수 권리 없음. 1/13 기일은 12/1 유찰 뒤 새로 공고된 기일이에요.</div>
+        <div class="wk-links"><a href="https://auctionzero.co.kr/경매/서울/강북구/2026타경117-1-수유동-수유벽산아파트" target="_blank" rel="noopener">경매제로 상세 ↗</a><a href="https://www.cherryauction.co.kr/items/B000213/20260130000117/1" target="_blank" rel="noopener">체리경매 상세 ↗</a></div>
+      </div>
+      <div class="wk-item">
+        <div class="wk-top">
+          <span class="wk-rank">3</span>
+          <div class="wk-name"><b>삼익세라믹아파트 110동 4층 407호</b><span>도봉구 쌍문동 · 2025타경13868 · 서울북부지법</span></div>
+          <span class="status-chip">클린</span>
+        </div>
+        <div class="wk-price">
+          <div><span class="k">최저가</span><span class="wk-amt">2억 3,760만</span><span class="wk-sub">감정가 2억 9,700만의 80%</span></div>
+          <div class="wk-date">1.13(수)<small>D-24 · 2회차 · 유찰 1회</small></div>
+        </div>
+        <div class="wk-grid">
+          <div class="wk-cell"><span>전용면적</span><b>42.93㎡ (13.0평)</b><i>방1 · 욕실1</i></div>
+          <div class="wk-cell"><span>세대수</span><b>1,541세대</b><i>14개동 · 1988년</i></div>
+          <div class="wk-cell"><span>가까운 역</span><b>쌍문역 도보 20분</b><i>1.2km · 4호선</i></div>
+          <div class="wk-cell"><span>최근 실거래</span><b>3억 8,500만</b><i>26.12.08 · 13.0평 13층</i></div>
+        </div>
+        <div class="wk-right "><b>권리·명도</b>임차인 없음 · 말소기준 2007.11.14 근저당 · 인수 권리 없음.</div>
+        <div class="wk-links"><a href="https://auctionzero.co.kr/경매/서울/도봉구/2025타경13868-1-쌍문동-삼익세라믹아파트" target="_blank" rel="noopener">경매제로 상세 ↗</a><a href="https://www.cherryauction.co.kr/items/B000213/20250130013868/1" target="_blank" rel="noopener">체리경매 상세 ↗</a></div>
+      </div>
+      <div class="wk-item">
+        <div class="wk-top">
+          <span class="wk-rank">4</span>
+          <div class="wk-name"><b>중계2단지주공아파트 203동 7층 708호</b><span>노원구 중계동 · 2026타경10376 · 서울북부지법</span></div>
+          <span class="status-chip amber">명도 협의</span>
+        </div>
+        <div class="wk-price">
+          <div><span class="k">최저가</span><span class="wk-amt">3억 1,760만</span><span class="wk-sub">감정가 3억 9,700만의 80%</span></div>
+          <div class="wk-date">1.13(수)<small>D-24 · 2회차 · 유찰 1회</small></div>
+        </div>
+        <div class="wk-grid">
+          <div class="wk-cell"><span>전용면적</span><b>44.52㎡ (13.5평)</b><i>방2 · 욕실1</i></div>
+          <div class="wk-cell"><span>세대수</span><b>1,800세대</b><i>10개동 · 1992년</i></div>
+          <div class="wk-cell"><span>가까운 역</span><b>상계역 도보 10분</b><i>0.7km · 4호선</i></div>
+          <div class="wk-cell"><span>최근 실거래</span><b>4억 3,000만</b><i>26.12.04 · 13.5평 5층</i></div>
+        </div>
+        <div class="wk-right warn"><b>권리·명도</b>말소기준 2020.7.28 근저당. 후순위 임차인 1명(전입 2024.4.8 · 보증금 3,000만 · 배당요구) — 대항력 없어 인수 대상은 아니지만 명도 협의 필요.</div>
+        <div class="wk-links"><a href="https://auctionzero.co.kr/경매/서울/노원구/2026타경10376-1-중계동-중계2단지주공아파트" target="_blank" rel="noopener">경매제로 상세 ↗</a><a href="https://www.cherryauction.co.kr/items/B000213/20260130010376/1" target="_blank" rel="noopener">체리경매 상세 ↗</a></div>
+      </div>
+      <div class="wk-item">
+        <div class="wk-top">
+          <span class="wk-rank">5</span>
+          <div class="wk-name"><b>한양아파트 8동 3층 309호</b><span>도봉구 쌍문동 · 2025타경13049 · 서울북부지법 (한양2·3·4차)</span></div>
+          <span class="status-chip">클린</span>
+        </div>
+        <div class="wk-price">
+          <div><span class="k">최저가</span><span class="wk-amt">3억 9,680만</span><span class="wk-sub">감정가 4억 9,600만의 80%</span></div>
+          <div class="wk-date">1.19(화)<small>D-30 · 2회차 · 유찰 1회</small></div>
+        </div>
+        <div class="wk-grid">
+          <div class="wk-cell"><span>전용면적</span><b>76.92㎡ (23.3평)</b><i>방3 · 욕실1</i></div>
+          <div class="wk-cell"><span>세대수</span><b>1,635세대</b><i>9개동 · 1988년</i></div>
+          <div class="wk-cell"><span>가까운 역</span><b>쌍문역 도보 16분</b><i>0.9km · 4호선</i></div>
+          <div class="wk-cell"><span>최근 실거래</span><b>5억 5,000만</b><i>26.11.13 · 23.3평 10층</i></div>
+        </div>
+        <div class="wk-right "><b>권리·명도</b>임차인 없음 · 말소기준 2019.6.24 근저당 · 인수 권리 없음.</div>
+        <div class="wk-links"><a href="https://auctionzero.co.kr/경매/서울/도봉구/2025타경13049-쌍문동-한양아파트" target="_blank" rel="noopener">경매제로 상세 ↗</a><a href="https://www.cherryauction.co.kr/items/B000213/20250130013049/1" target="_blank" rel="noopener">체리경매 상세 ↗</a></div>
+      </div>
+      <div class="wk-item">
+        <div class="wk-top">
+          <span class="wk-rank">6</span>
+          <div class="wk-name"><b>정릉대우아파트 105동 16층 1604호</b><span>성북구 정릉동 · 2026타경10010 · 서울북부지법</span></div>
+          <span class="status-chip">클린</span>
+        </div>
+        <div class="wk-price">
+          <div><span class="k">최저가</span><span class="wk-amt">2억 9,840만</span><span class="wk-sub">감정가 3억 7,300만의 80%</span></div>
+          <div class="wk-date">1.20(수)<small>D-31 · 2회차 · 유찰 1회</small></div>
+        </div>
+        <div class="wk-grid">
+          <div class="wk-cell"><span>전용면적</span><b>43.11㎡ (13.0평)</b><i>방1 · 욕실1</i></div>
+          <div class="wk-cell"><span>세대수</span><b>791세대</b><i>7개동 · 2001년</i></div>
+          <div class="wk-cell"><span>가까운 역</span><b>북한산보국문역 도보 15분</b><i>0.9km · 우이신설</i></div>
+          <div class="wk-cell"><span>최근 실거래</span><b>3억 8,000만</b><i>26.11.16 · 13.0평 6층</i></div>
+        </div>
+        <div class="wk-right "><b>권리·명도</b>임차인 없음 · 말소기준 2017.6.23 근저당 · 인수 권리 없음.</div>
+        <div class="wk-links"><a href="https://auctionzero.co.kr/경매/서울/성북구/2026타경10010-1-정릉동-정릉대우아파트" target="_blank" rel="noopener">경매제로 상세 ↗</a><a href="https://www.cherryauction.co.kr/items/B000213/20260130010010/1" target="_blank" rel="noopener">체리경매 상세 ↗</a></div>
+      </div>
+      <div class="wk-item">
+        <div class="wk-top">
+          <span class="wk-rank">7</span>
+          <div class="wk-name"><b>한마을아파트 119동 22층 2201호</b><span>구로구 개봉동 · 2026타경6073 · 서울남부지법</span></div>
+          <span class="status-chip">클린</span>
+        </div>
+        <div class="wk-price">
+          <div><span class="k">최저가</span><span class="wk-amt">7억 6,240만</span><span class="wk-sub">감정가 9억 5,300만의 80%</span></div>
+          <div class="wk-date">1.21(목)<small>D-32 · 2회차 · 유찰 1회</small></div>
+        </div>
+        <div class="wk-grid">
+          <div class="wk-cell"><span>전용면적</span><b>59.57㎡ (18.0평)</b><i>방3 · 욕실1</i></div>
+          <div class="wk-cell"><span>세대수</span><b>1,983세대</b><i>26개동 · 1999년</i></div>
+          <div class="wk-cell"><span>가까운 역</span><b>개봉역 도보 11분</b><i>0.7km · 1호선</i></div>
+          <div class="wk-cell"><span>최근 실거래</span><b>10억 8,000만</b><i>26.11.25 · 18.0평 6층 (11.13 11.15억)</i></div>
+        </div>
+        <div class="wk-right "><b>권리·명도</b>말소기준 2013.10.28 근저당. 전입 2013.11.18(1인)로 대항력 없음·배당요구 없음 → 인수 없음. 현황조사 땐 폐문부재로 점유자 미확인 — 명도 협의 필요.</div>
+        <div class="wk-links"><a href="https://auctionzero.co.kr/경매/서울/구로구/2026타경6073-개봉동-한마을아파트" target="_blank" rel="noopener">경매제로 상세 ↗</a><a href="https://www.cherryauction.co.kr/items/B000212/20260130006073/1" target="_blank" rel="noopener">체리경매 상세 ↗</a></div>
+      </div>
+      <div class="wk-item">
+        <div class="wk-top">
+          <span class="wk-rank">8</span>
+          <div class="wk-name"><b>창동2차현대아파트 203동 17층 1701호</b><span>도봉구 창동 · 2026타경169 · 서울북부지법</span></div>
+          <span class="status-chip">클린</span>
+        </div>
+        <div class="wk-price">
+          <div><span class="k">최저가</span><span class="wk-amt">7억 6,000만</span><span class="wk-sub">감정가 9억 5,000만의 80%</span></div>
+          <div class="wk-date">1.26(화)<small>D-37 · 2회차 · 유찰 1회</small></div>
+        </div>
+        <div class="wk-grid">
+          <div class="wk-cell"><span>전용면적</span><b>95.63㎡ (28.9평)</b><i>방3 · 욕실2</i></div>
+          <div class="wk-cell"><span>세대수</span><b>705세대</b><i>9개동 · 2001년</i></div>
+          <div class="wk-cell"><span>가까운 역</span><b>창동역 도보 20분</b><i>1.3km · 1·4호선 (방학역 31분)</i></div>
+          <div class="wk-cell"><span>최근 실거래</span><b>9억 2,900만</b><i>26.09.16 · 28.9평 20층</i></div>
+        </div>
+        <div class="wk-right "><b>권리·명도</b>임차인 없음 · 말소기준 2020.11.6 근저당 · 인수 권리 없음.</div>
+        <div class="wk-links"><a href="https://auctionzero.co.kr/경매/서울/도봉구/2026타경169-창동-창동2차현대아파트" target="_blank" rel="noopener">경매제로 상세 ↗</a><a href="https://www.cherryauction.co.kr/items/B000213/20260130000169/1" target="_blank" rel="noopener">체리경매 상세 ↗</a></div>
+      </div>
+      <div class="wk-item">
+        <div class="wk-top">
+          <span class="wk-rank">9</span>
+          <div class="wk-name"><b>염광아파트 103동 18·19층 1810호</b><span>노원구 중계동 · 2025타경1078 · 서울북부지법</span></div>
+          <span class="status-chip amber">명도 협의</span>
+        </div>
+        <div class="wk-price">
+          <div><span class="k">최저가</span><span class="wk-amt">6억 3,296만</span><span class="wk-sub">감정가 9억 8,900만의 64%</span></div>
+          <div class="wk-date">1.26(화)<small>D-37 · 4회차 · 유찰 2회</small></div>
+        </div>
+        <div class="wk-grid">
+          <div class="wk-cell"><span>전용면적</span><b>132.21㎡ (40.0평)</b><i>방5 · 욕실2</i></div>
+          <div class="wk-cell"><span>세대수</span><b>791세대</b><i>5개동 · 1996년</i></div>
+          <div class="wk-cell"><span>가까운 역</span><b>상계역 도보 12분</b><i>0.7km · 4호선</i></div>
+          <div class="wk-cell"><span>최근 실거래</span><b>9억</b><i>26.11.18 · 39.7평 5층 (동일 132.21㎡는 2021.1 9.5억)</i></div>
+        </div>
+        <div class="wk-right warn"><b>권리·명도</b>말소기준 2016.9.7 근저당. 후순위 임차인 2명(공동 · 전입 2022.5.27 · 보증금 각 8억 · 배당요구) — 대항력 없음. 점유 중이라 명도 협의 필요.</div>
+        <div class="wk-links"><a href="https://auctionzero.co.kr/경매/서울/노원구/2025타경1078-1-중계동-염광아파트" target="_blank" rel="noopener">경매제로 상세 ↗</a><a href="https://www.cherryauction.co.kr/items/B000213/20250130001078/1" target="_blank" rel="noopener">체리경매 상세 ↗</a></div>
+      </div>
+      <div class="wk-item">
+        <div class="wk-top">
+          <span class="wk-rank">10</span>
+          <div class="wk-name"><b>동아에코빌아파트 106동 15층 1504호</b><span>도봉구 도봉동 · 2025타경13782 · 서울북부지법</span></div>
+          <span class="status-chip">클린</span>
+        </div>
+        <div class="wk-price">
+          <div><span class="k">최저가</span><span class="wk-amt">5억 2,480만</span><span class="wk-sub">감정가 8억 2,000만의 64%</span></div>
+          <div class="wk-date">1.27(수)<small>D-38 · 3회차 · 유찰 2회</small></div>
+        </div>
+        <div class="wk-grid">
+          <div class="wk-cell"><span>전용면적</span><b>105.98㎡ (32.1평)</b><i>방3 · 욕실2</i></div>
+          <div class="wk-cell"><span>세대수</span><b>526세대</b><i>7개동 · 2003년 (건축물대장 535세대)</i></div>
+          <div class="wk-cell"><span>가까운 역</span><b>도봉역 도보 8분</b><i>0.5km · 1호선</i></div>
+          <div class="wk-cell"><span>최근 실거래</span><b>8억 500만</b><i>26.08.13 · 32.1평 19층</i></div>
+        </div>
+        <div class="wk-right "><b>권리·명도</b>임차인 없음 · 말소기준 2021.12.13 근저당 · 매각물건명세서 비고 없음 → 클린.</div>
+        <div class="wk-links"><a href="https://auctionzero.co.kr/경매/서울/도봉구/2025타경13782-도봉동-동아에코빌아파트" target="_blank" rel="noopener">경매제로 상세 ↗</a><a href="https://www.cherryauction.co.kr/items/B000213/20250130013782/1" target="_blank" rel="noopener">체리경매 상세 ↗</a></div>
+      </div>
+      <div class="card wk-excl">
+        <h4>이번 주 검토에서 뺀 후보</h4>
+        <div class="li"><span class="bul">·</span><div><b>2026타경10841 휘경동 주공(휘경 리오포레, 2,042세대·5억 8,944만)</b> — 12/7 기일변경 후 추후지정(기일 미정)이라 제외</div></div>
+        <div class="li"><span class="bul">·</span><div><b>2026타경10525 공릉해링턴플레이스(564세대·6억 928만)</b> — 12/7 기일변경·집행정지로 제외</div></div>
+        <div class="li"><span class="bul">·</span><div><b>2026타경5959 대림동 신동아(591세대·5억 1,680만)</b> — 전세권자(경매신청 채권자) 전입일 미상으로 대항력 판정 불가 → 제외</div></div>
+        <div class="li"><span class="bul">·</span><div><b>2026타경10685 월계 청백4단지(520세대·3억 3,680만)</b> — 공유물분할을 위한 경매라 사건 성격이 달라 제외</div></div>
+        <div class="li"><span class="bul">·</span><div><b>2026타경10988 삼환도봉 4동(660세대·4억 6,160만)</b> — 13714와 같은 단지 중복 + 미상 전입 4세대 → 제외</div></div>
+        <div class="li"><span class="bul">·</span><div><b>2026타경50835 연희성원(581세대·7억 6,160만)</b> — 기준 통과(무악재역 도보 40분·비역세권)했지만 10건이 차서 예비로 둠</div></div>
+        <div class="li"><span class="bul">·</span><div><b>2026타경6218 푸른마을2단지(470세대·5억 240만)</b> — 500세대 미만이라 예비</div></div>
+        <div class="li"><span class="bul">·</span><div><b>2026타경50226 홍은동 극동 등</b> — 취하·기일변경된 물건, 대항력 있는 임차인이 있는 물건은 기준대로 제외</div></div>
+      </div>
       <div class="sec-head">
         <h2>권리분석 기본 체크리스트</h2>
         <span class="count" id="chkCount">0/11 확인</span>
@@ -711,12 +971,12 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
           <span class="tail">가동 중</span>
         </div>
         <div class="pstat">
-          <span class="pdot off"></span>
+          <span class="pdot on"></span>
           <div>
             <div class="name">🏠 부동산·경매 스터디</div>
-            <div class="desc">준비 중 · 채워갈 항목 고민 중</div>
+            <div class="desc">주간 서울 추천 경매 10선 · 권리분석 체크리스트</div>
           </div>
-          <span class="tail">준비 중</span>
+          <span class="tail">가동 중</span>
         </div>
         <div class="pstat">
           <span class="pdot on"></span>
@@ -882,7 +1142,7 @@ nav button.active .n-ico{filter:none;transform:translateY(-1px)}
         + '<div class="li"><span class="bul">3</span><div><b>특수권리</b> — 가처분·가등기·전세권·유치권·법정지상권·지분경매</div></div>'
         + '<div class="li"><span class="bul">4</span><div><b>명세서·현장</b> — 조사된 임차내역·비고란·관리비·점유자·안전마진</div></div>'
         + '</div>'
-        + '<div class="blk"><h4>어디서 보나요</h4><div class="note">하단 <b>경매 스터디</b> 탭에 체크리스트가 있어요. 항목을 누르면 체크되고, 체크 상태는 이 기기에 저장돼요.</div></div>'
+        + '<div class="blk"><h4>어디서 보나요</h4><div class="note">하단 <b>경매 스터디</b> 탭에 <b>주간 서울 추천 경매 10선(12/20 기준)</b>과 체크리스트가 있어요. 항목을 누르면 체크되고, 체크 상태는 이 기기에 저장돼요.</div></div>'
     },
     content: {
       em:'📣', title:'콘텐츠 마케팅', sub:'책상 1 · 블로그 주제 10선 · 채널 2개',
